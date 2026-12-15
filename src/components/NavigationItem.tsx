@@ -3,23 +3,20 @@ import { NavLink } from "react-router-dom"
 interface Props {
     path: string
     name: string
-    isSelected: boolean
-    onClick: () => void
 }
 
 const NavigationItem = (props: Props) => {
-    const { path, name, isSelected, onClick } = props
+    const { path, name } = props
 
     return (
-        <div
-            className={
-                isSelected ? "center nav-item selected" : "center nav-item"
-            }
-        >
-            <NavLink to={path} onClick={onClick}>
+        <li className="nav-item">
+            <NavLink
+                to={path}
+                className={({ isActive }) => (isActive ? "selected" : "")}
+            >
                 {name}
             </NavLink>
-        </div>
+        </li>
     )
 }
 

@@ -2,18 +2,15 @@ import { useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import { Html, Edges, Text } from "@react-three/drei"
 
-import "./RetroComputer.css"
+import { getCssVariable } from "../../utils"
 
-const styles = getComputedStyle(document.documentElement)
 // Get CSS variables for colors
-const CASING_COLOR = styles.getPropertyValue("--casing-color").trim()
-const EDGE_COLOR = styles.getPropertyValue("--edge-color").trim()
-const SCREEN_COLOR = styles.getPropertyValue("--screen-color").trim()
-const SCREEN_OFF_COLOR = styles.getPropertyValue("--screen-off-color").trim()
-const COMPUTER_COLOR = styles.getPropertyValue("--computer-color").trim()
-const COMPUTER_OFF_COLOR = styles
-    .getPropertyValue("--computer-off-color")
-    .trim()
+const CASING_COLOR = getCssVariable("--casing-color")
+const EDGE_COLOR = getCssVariable("--edge-color")
+const SCREEN_COLOR = getCssVariable("--screen-color")
+const SCREEN_OFF_COLOR = getCssVariable("--screen-off-color")
+const COMPUTER_COLOR = getCssVariable("--computer-color")
+const COMPUTER_OFF_COLOR = getCssVariable("--computer-off-color")
 
 interface IProps {
     animationText: string
@@ -21,18 +18,12 @@ interface IProps {
 
 export const RetroComputer = ({ animationText }: IProps) => {
     const [isComputerOn, setIsComputerOn] = useState(true)
-    const [isLoading, setIsLoading] = useState(true) // Track loading state
 
     return (
         <div className="retro-computer-container">
-            {isLoading && (
-                <div className="skeleton-loader">
-                    <div className="skeleton-circle"></div>
-                </div>
-            )}
             <Canvas
                 camera={{ position: [40, 40, 80], fov: 50 }}
-                onCreated={() => setIsLoading(false)}
+                frameloop="demand"
             >
                 {/* Lighting */}
                 <hemisphereLight intensity={0.8} />

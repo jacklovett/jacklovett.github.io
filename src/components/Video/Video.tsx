@@ -12,12 +12,11 @@ export const Video = (props: IProps) => {
                 loop
                 autoPlay
                 muted
-                preload="auto"
+                preload="metadata"
                 poster={posterPath}
                 width="640"
                 height="360"
                 playsInline
-                webkit-playsinline
             ></video>
         </div>
     )

@@ -205,7 +205,7 @@ export const Projects = () => (
                     <p>
                         An anonymous live chat service for Samaritan charities,
                         aiming to connect people in need while protecting
-                        participants identity. This project includes a
+                        participants' identity. This project includes a
                         public-facing chat app and a private back-office
                         application for managing user accounts and chat
                         configurations.
@@ -279,7 +279,7 @@ export const Projects = () => (
                 <p>
                     {`More of my project ideas can be found on `}
                     <Link path="https://github.com/jacklovett?tab=repositories">
-                        Github
+                        GitHub
                     </Link>
                 </p>
             </div>

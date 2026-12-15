@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import "./Gallery.css"
 
 interface GalleryImage {
@@ -12,25 +12,26 @@ interface IProps {
     galleryHeight?: number
 }
 
-export const Gallery = (props: IProps): JSX.Element => {
+export const Gallery = (props: IProps) => {
     const { images, galleryHeight = 480 } = props
 
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const [currentImagePosition, setCurrentImagePosition] = useState<number>(0)
 
+    const closeButtonRef = useRef<HTMLButtonElement>(null)
+    const triggerRef = useRef<HTMLButtonElement>(null)
+
     const currentImage = images[currentImagePosition]
     const { name, path, isDesktopImage } = currentImage
 
     const nextImage = () => {
-        if (currentImagePosition < images.length - 1) {
-            setCurrentImagePosition(currentImagePosition + 1)
-        }
+        setCurrentImagePosition((position) =>
+            Math.min(position + 1, images.length - 1)
+        )
     }
 
     const prevImage = () => {
-        if (currentImagePosition > 0) {
-            setCurrentImagePosition(currentImagePosition - 1)
-        }
+        setCurrentImagePosition((position) => Math.max(position - 1, 0))
     }
 
     const close = () => {
@@ -39,30 +40,38 @@ export const Gallery = (props: IProps): JSX.Element => {
     }
 
     useEffect(() => {
+        if (!isOpen) {
+            return
+        }
+
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
                 close()
+            } else if (event.key === "ArrowRight") {
+                nextImage()
+            } else if (event.key === "ArrowLeft") {
+                prevImage()
             }
         }
 
-        if (isOpen) {
-            document.addEventListener("keydown", handleKeyDown)
-        } else {
-            document.removeEventListener("keydown", handleKeyDown)
-        }
+        document.addEventListener("keydown", handleKeyDown)
+        document.body.style.overflow = "hidden"
+        closeButtonRef.current?.focus()
 
-        return () => document.removeEventListener("keydown", handleKeyDown)
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown)
+            document.body.style.overflow = ""
+            triggerRef.current?.focus()
+        }
     }, [isOpen])
 
     return (
         <div className="gallery-container">
-            <div
-                className={`gallery ${isOpen ? "opened" : ""}`}
-                onClick={() => {
-                    if (!isOpen) {
-                        setIsOpen(true)
-                    }
-                }}
+            <button
+                ref={triggerRef}
+                className="gallery-trigger"
+                aria-label={`Open image gallery: ${name}`}
+                onClick={() => setIsOpen(true)}
             >
                 <img
                     src={path}
@@ -70,12 +79,19 @@ export const Gallery = (props: IProps): JSX.Element => {
                     height={galleryHeight}
                     loading="lazy"
                 />
-            </div>
+            </button>
             {isOpen && (
-                <div className="gallery-overlay">
+                <div
+                    className="gallery-overlay"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Image gallery"
+                >
                     <button
+                        ref={closeButtonRef}
                         className="gallery-button close-button"
-                        onClick={() => close()}
+                        aria-label="Close gallery"
+                        onClick={close}
                     >
                         &#10005;
                     </button>
@@ -89,6 +105,7 @@ export const Gallery = (props: IProps): JSX.Element => {
 
                     <button
                         className="gallery-button prev-button"
+                        aria-label="Previous image"
                         onClick={prevImage}
                         disabled={currentImagePosition === 0}
                     >
@@ -96,12 +113,13 @@ export const Gallery = (props: IProps): JSX.Element => {
                     </button>
                     <button
                         className="gallery-button next-button"
+                        aria-label="Next image"
                         onClick={nextImage}
                         disabled={currentImagePosition === images.length - 1}
                     >
                         &#10095;
                     </button>
-                    <div className="image-indicators">
+                    <div className="image-indicators" aria-hidden="true">
                         {images.map((_, index) => (
                             <span
                                 key={index}

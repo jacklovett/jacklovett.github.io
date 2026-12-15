@@ -21,7 +21,7 @@
 
 .typewriter p {
     color: var(--computer-color);
-    font-family: monospace;
+    font-family: "Chakra Petch", monospace;
     font-size: var(--font-size-small);
     overflow: hidden;
     border-right: 0.15em solid var(--computer-color);
@@ -93,5 +93,18 @@
     }
     100% {
         opacity: 0.5;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .typewriter p {
+        animation: none;
+        border-right: none;
+        width: auto;
+    }
+
+    .skeleton-circle {
+        animation: none;
     }
 }

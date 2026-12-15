@@ -1,18 +1,18 @@
+import { Icon, IconName } from "./Icon"
 import { Link } from "./Link"
 
 interface Props {
-    icon: string
+    icon: IconName
     link: string
-    size?: string
-    ariaLabel?: string
+    ariaLabel: string
 }
 
 export const IconLink = (props: Props) => {
-    const { icon, link, size = "medium", ariaLabel } = props
+    const { icon, link, ariaLabel } = props
     return (
         <Link path={link} ariaLabel={ariaLabel}>
-            <span className={`icons ${size}`}>
-                <i className={`fa fa-${icon}`}></i>
+            <span className="icons">
+                <Icon name={icon} />
             </span>
         </Link>
     )

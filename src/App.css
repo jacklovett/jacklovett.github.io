@@ -81,21 +81,27 @@ nav {
     z-index: 100;
 }
 
+.nav-list {
+    height: 100%;
+}
+
 .nav-item {
     height: 100%;
     margin: 0 var(--spacing-unit);
 }
 
 .nav-item a {
+    display: flex;
+    align-items: center;
+    height: 100%;
     text-decoration: none;
 }
 
 .nav-item a:hover {
     transform: scale(1.05);
-    transition: transform 0.3s ease-in-out;
 }
 
-.nav-item.selected {
+.nav-item a.selected {
     border-bottom: solid 4px var(--primary-color);
 }
 
@@ -106,11 +112,16 @@ nav {
     color: var(--primary-color);
 }
 
-.icons:hover i,
-.icons:focus i {
+.icons {
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.icons:hover,
+.icons:focus,
+a:hover .icons,
+a:focus .icons {
     color: var(--white);
     transform: scale(1.05);
-    transition: transform 0.3s ease-in-out;
 }
 
 /* Contact Section */
@@ -141,7 +152,7 @@ b {
     color: var(--black);
 
     a {
-        color: var(--primary-color);
+        color: var(--primary-color-dark);
     }
 }
 

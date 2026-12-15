@@ -1,4 +1,5 @@
 import Gallery from "./Gallery"
+import { Icon } from "./Icon"
 import { IconLink } from "./IconLink"
 import { Link } from "./Link"
 import { Navigation } from "./Navigation"
@@ -8,6 +9,7 @@ import Video from "./Video"
 
 export {
     Gallery,
+    Icon,
     IconLink,
     Link,
     Navigation,
